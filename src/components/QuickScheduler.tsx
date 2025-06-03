@@ -2,12 +2,21 @@
 import { useState } from 'react';
 import { X, Calendar, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/hooks/use-toast';
+
+interface Activity {
+  id: number;
+  name: string;
+  duration: string;
+  icon: string;
+}
 
 interface QuickSchedulerProps {
+  selectedActivity?: Activity;
   onClose: () => void;
 }
 
-const QuickScheduler = ({ onClose }: QuickSchedulerProps) => {
+const QuickScheduler = ({ selectedActivity, onClose }: QuickSchedulerProps) => {
   const [selectedTime, setSelectedTime] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
 
@@ -16,6 +25,16 @@ const QuickScheduler = ({ onClose }: QuickSchedulerProps) => {
     '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
     '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM'
   ];
+
+  const handleSchedule = () => {
+    if (selectedActivity && selectedDate && selectedTime) {
+      toast({
+        title: "Activity Scheduled!",
+        description: `${selectedActivity.name} scheduled for ${selectedDate} at ${selectedTime}`,
+      });
+      onClose();
+    }
+  };
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -31,6 +50,19 @@ const QuickScheduler = ({ onClose }: QuickSchedulerProps) => {
               <X size={20} className="text-gray-500" />
             </button>
           </div>
+
+          {/* Selected Activity */}
+          {selectedActivity && (
+            <div className="mb-6 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+              <div className="flex items-center space-x-3">
+                <div className="text-2xl">{selectedActivity.icon}</div>
+                <div>
+                  <h4 className="font-medium text-gray-800">{selectedActivity.name}</h4>
+                  <p className="text-sm text-gray-600">{selectedActivity.duration}</p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Date Selection */}
           <div className="mb-6">
@@ -79,10 +111,7 @@ const QuickScheduler = ({ onClose }: QuickSchedulerProps) => {
               Cancel
             </Button>
             <Button
-              onClick={() => {
-                // Handle scheduling logic here
-                onClose();
-              }}
+              onClick={handleSchedule}
               className="flex-1 bg-gradient-to-r from-emerald-500 to-orange-500 hover:from-emerald-600 hover:to-orange-600"
               disabled={!selectedDate || !selectedTime}
             >

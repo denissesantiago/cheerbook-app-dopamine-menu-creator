@@ -1,5 +1,5 @@
 
-import { Clock, Star } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Activity {

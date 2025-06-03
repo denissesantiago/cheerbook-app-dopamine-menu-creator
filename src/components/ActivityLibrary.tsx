@@ -1,11 +1,21 @@
-
 import { useState } from 'react';
-import { Search, Filter } from 'lucide-react';
+import { Search } from 'lucide-react';
 import ActivityPill from './ActivityPill';
+import QuickScheduler from './QuickScheduler';
+
+interface Activity {
+  id: number;
+  name: string;
+  duration: string;
+  icon: string;
+  category: string;
+}
 
 const ActivityLibrary = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [showScheduler, setShowScheduler] = useState(false);
+  const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>();
 
   const categories = [
     { id: 'all', name: 'All Activities', count: 24 },
@@ -41,6 +51,16 @@ const ActivityLibrary = () => {
     mindfulness: 'from-purple-400 to-purple-500',
     creativity: 'from-orange-400 to-orange-500',
     social: 'from-pink-400 to-pink-500',
+  };
+
+  const handleActivityClick = (activity: Activity) => {
+    setSelectedActivity(activity);
+    setShowScheduler(true);
+  };
+
+  const handleCloseScheduler = () => {
+    setShowScheduler(false);
+    setSelectedActivity(undefined);
   };
 
   return (
@@ -91,6 +111,7 @@ const ActivityLibrary = () => {
               title: activity.category,
               color: categoryColor[activity.category as keyof typeof categoryColor] || 'from-gray-400 to-gray-500'
             }}
+            onClick={() => handleActivityClick(activity)}
           />
         ))}
       </div>
@@ -100,6 +121,14 @@ const ActivityLibrary = () => {
           <div className="text-gray-400 text-lg mb-2">🔍</div>
           <p className="text-gray-500">No activities found matching your search.</p>
         </div>
+      )}
+
+      {/* Quick Scheduler Modal */}
+      {showScheduler && (
+        <QuickScheduler 
+          selectedActivity={selectedActivity}
+          onClose={handleCloseScheduler} 
+        />
       )}
     </div>
   );

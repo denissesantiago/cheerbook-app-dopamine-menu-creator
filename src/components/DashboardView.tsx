@@ -1,11 +1,18 @@
-
 import { useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import ActivityPill from './ActivityPill';
 import QuickScheduler from './QuickScheduler';
 
+interface Activity {
+  id: number;
+  name: string;
+  duration: string;
+  icon: string;
+}
+
 const DashboardView = () => {
   const [showScheduler, setShowScheduler] = useState(false);
+  const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>();
 
   const menuCategories = [
     {
@@ -54,6 +61,16 @@ const DashboardView = () => {
     }
   ];
 
+  const handleActivityClick = (activity: Activity) => {
+    setSelectedActivity(activity);
+    setShowScheduler(true);
+  };
+
+  const handleCloseScheduler = () => {
+    setShowScheduler(false);
+    setSelectedActivity(undefined);
+  };
+
   return (
     <div className="h-full overflow-y-auto p-6 space-y-6">
       {/* Welcome Section */}
@@ -95,6 +112,7 @@ const DashboardView = () => {
                   key={activity.id}
                   activity={activity}
                   category={category}
+                  onClick={() => handleActivityClick(activity)}
                 />
               ))}
             </div>
@@ -104,7 +122,10 @@ const DashboardView = () => {
 
       {/* Quick Scheduler Modal */}
       {showScheduler && (
-        <QuickScheduler onClose={() => setShowScheduler(false)} />
+        <QuickScheduler 
+          selectedActivity={selectedActivity}
+          onClose={handleCloseScheduler} 
+        />
       )}
     </div>
   );
