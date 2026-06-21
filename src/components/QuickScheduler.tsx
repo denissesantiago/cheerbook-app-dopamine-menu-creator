@@ -3,13 +3,8 @@ import { useState } from 'react';
 import { X, Calendar, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
-
-interface Activity {
-  id: number;
-  name: string;
-  duration: string;
-  icon: string;
-}
+import type { Activity } from '@/lib/types';
+import EnergyBadge from './EnergyBadge';
 
 interface QuickSchedulerProps {
   selectedActivity?: Activity;
@@ -60,6 +55,10 @@ const QuickScheduler = ({ selectedActivity, onClose }: QuickSchedulerProps) => {
                   <h4 className="font-medium text-gray-800">{selectedActivity.name}</h4>
                   <p className="text-sm text-gray-600">{selectedActivity.duration}</p>
                 </div>
+              </div>
+              <p className="text-xs text-gray-500 line-clamp-2 mt-2">{selectedActivity.description}</p>
+              <div className="mt-2">
+                <EnergyBadge level={selectedActivity.energyLevel} />
               </div>
             </div>
           )}
@@ -112,7 +111,7 @@ const QuickScheduler = ({ selectedActivity, onClose }: QuickSchedulerProps) => {
             </Button>
             <Button
               onClick={handleSchedule}
-              className="flex-1 bg-gradient-to-r from-emerald-500 to-orange-500 hover:from-emerald-600 hover:to-orange-600"
+              className="flex-1 bg-emerald-500 hover:bg-emerald-600"
               disabled={!selectedDate || !selectedTime}
             >
               Schedule

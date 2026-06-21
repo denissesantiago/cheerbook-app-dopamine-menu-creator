@@ -2,14 +2,9 @@ import { useState } from 'react';
 import { Search } from 'lucide-react';
 import ActivityPill from './ActivityPill';
 import QuickScheduler from './QuickScheduler';
+import type { Activity as BaseActivity } from '@/lib/types';
 
-interface Activity {
-  id: number;
-  name: string;
-  duration: string;
-  icon: string;
-  category: string;
-}
+type Activity = BaseActivity & { category: string };
 
 const ActivityLibrary = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -25,19 +20,19 @@ const ActivityLibrary = () => {
     { id: 'social', name: 'Social', count: 5 },
   ];
 
-  const activities = [
-    { id: 1, name: '5-Min Dance Break', duration: '5 min', icon: '💃', category: 'movement' },
-    { id: 2, name: 'Gratitude Journaling', duration: '10 min', icon: '📝', category: 'mindfulness' },
-    { id: 3, name: 'Sketch Session', duration: '20 min', icon: '🎨', category: 'creativity' },
-    { id: 4, name: 'Call a Friend', duration: '15 min', icon: '📞', category: 'social' },
-    { id: 5, name: 'Yoga Flow', duration: '30 min', icon: '🧘‍♀️', category: 'movement' },
-    { id: 6, name: 'Meditation', duration: '15 min', icon: '🫧', category: 'mindfulness' },
-    { id: 7, name: 'Poetry Writing', duration: '25 min', icon: '✍️', category: 'creativity' },
-    { id: 8, name: 'Video Call Family', duration: '30 min', icon: '💕', category: 'social' },
-    { id: 9, name: 'Walking', duration: '20 min', icon: '🚶‍♀️', category: 'movement' },
-    { id: 10, name: 'Breathing Exercise', duration: '8 min', icon: '🌬️', category: 'mindfulness' },
-    { id: 11, name: 'Music Creation', duration: '40 min', icon: '🎵', category: 'creativity' },
-    { id: 12, name: 'Coffee Date', duration: '60 min', icon: '☕', category: 'social' },
+  const activities: Activity[] = [
+    { id: 1, name: '5-Min Dance Break', duration: '5 min', icon: '💃', category: 'movement', description: 'Shake off the cobwebs and get your body grooving.', energyLevel: 'high' },
+    { id: 2, name: 'Gratitude Journaling', duration: '10 min', icon: '📝', category: 'mindfulness', description: 'Jot down what made you smile today.', energyLevel: 'low' },
+    { id: 3, name: 'Sketch Session', duration: '20 min', icon: '🎨', category: 'creativity', description: 'Doodle, shade, repeat — no talent required.', energyLevel: 'medium' },
+    { id: 4, name: 'Call a Friend', duration: '15 min', icon: '📞', category: 'social', description: 'A quick hello can turn your whole day around.', energyLevel: 'low' },
+    { id: 5, name: 'Yoga Flow', duration: '30 min', icon: '🧘‍♀️', category: 'movement', description: 'Move through poses that stretch body and mind.', energyLevel: 'medium' },
+    { id: 6, name: 'Meditation', duration: '15 min', icon: '🫧', category: 'mindfulness', description: 'Sit quietly and just notice your breath.', energyLevel: 'low' },
+    { id: 7, name: 'Poetry Writing', duration: '25 min', icon: '✍️', category: 'creativity', description: 'Turn stray thoughts into a few rhyming lines.', energyLevel: 'medium' },
+    { id: 8, name: 'Video Call Family', duration: '30 min', icon: '💕', category: 'social', description: 'See their faces, hear their laughs, feel less far away.', energyLevel: 'low' },
+    { id: 9, name: 'Walking', duration: '20 min', icon: '🚶‍♀️', category: 'movement', description: 'One foot after the other, clear your head.', energyLevel: 'medium' },
+    { id: 10, name: 'Breathing Exercise', duration: '8 min', icon: '🌬️', category: 'mindfulness', description: 'Four counts in, four counts out. Find your calm.', energyLevel: 'low' },
+    { id: 11, name: 'Music Creation', duration: '40 min', icon: '🎵', category: 'creativity', description: 'Hum, strum, or tap out a brand-new tune.', energyLevel: 'medium' },
+    { id: 12, name: 'Coffee Date', duration: '60 min', icon: '☕', category: 'social', description: 'Catch up over something warm and caffeinated.', energyLevel: 'low' },
   ];
 
   const filteredActivities = activities.filter(activity => {

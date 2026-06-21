@@ -2,28 +2,24 @@ import { useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import ActivityPill from './ActivityPill';
 import QuickScheduler from './QuickScheduler';
+import type { Activity, ActivityCategory } from '@/lib/types';
 
-interface Activity {
-  id: number;
-  name: string;
-  duration: string;
-  icon: string;
-}
+type MenuCategory = ActivityCategory & { subtitle: string; activities: Activity[] };
 
 const DashboardView = () => {
   const [showScheduler, setShowScheduler] = useState(false);
   const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>();
 
-  const menuCategories = [
+  const menuCategories: MenuCategory[] = [
     {
       id: 'appetizers',
       title: 'Appetizers',
       subtitle: 'Quick mood boosters',
       color: 'from-emerald-400 to-emerald-500',
       activities: [
-        { id: 1, name: '5-Min Dance Break', duration: '5 min', icon: '💃' },
-        { id: 2, name: 'Gratitude Moment', duration: '3 min', icon: '🙏' },
-        { id: 3, name: 'Deep Breathing', duration: '4 min', icon: '🫧' },
+        { id: 1, name: '5-Min Dance Break', duration: '5 min', icon: '💃', description: 'Shake off the cobwebs and get your body grooving.', energyLevel: 'high' },
+        { id: 2, name: 'Gratitude Moment', duration: '3 min', icon: '🙏', description: 'Pause and name three things making today good.', energyLevel: 'low' },
+        { id: 3, name: 'Deep Breathing', duration: '4 min', icon: '🫧', description: "Let's reset! Inhale and exhale, zen mode.", energyLevel: 'low' },
       ]
     },
     {
@@ -32,9 +28,9 @@ const DashboardView = () => {
       subtitle: 'Substantial wellness',
       color: 'from-orange-400 to-orange-500',
       activities: [
-        { id: 4, name: 'Morning Workout', duration: '30 min', icon: '🏃‍♀️' },
-        { id: 5, name: 'Creative Writing', duration: '45 min', icon: '✍️' },
-        { id: 6, name: 'Nature Walk', duration: '25 min', icon: '🌳' },
+        { id: 4, name: 'Morning Workout', duration: '30 min', icon: '🏃‍♀️', description: 'Get the blood pumping before the day gets loud.', energyLevel: 'high' },
+        { id: 5, name: 'Creative Writing', duration: '45 min', icon: '✍️', description: 'Let your thoughts spill onto the page, no filter needed.', energyLevel: 'medium' },
+        { id: 6, name: 'Nature Walk', duration: '25 min', icon: '🌳', description: 'Trade screens for trees and fresh air.', energyLevel: 'medium' },
       ]
     },
     {
@@ -43,9 +39,9 @@ const DashboardView = () => {
       subtitle: 'Gentle companions',
       color: 'from-purple-400 to-purple-500',
       activities: [
-        { id: 7, name: 'Tea Meditation', duration: '15 min', icon: '🍵' },
-        { id: 8, name: 'Stretch Session', duration: '12 min', icon: '🧘‍♀️' },
-        { id: 9, name: 'Call a Friend', duration: '20 min', icon: '📞' },
+        { id: 7, name: 'Tea Meditation', duration: '15 min', icon: '🍵', description: 'Sip slowly and let the steam carry your stress away.', energyLevel: 'low' },
+        { id: 8, name: 'Stretch Session', duration: '12 min', icon: '🧘‍♀️', description: 'Loosen up tight muscles and breathe into the stretch.', energyLevel: 'medium' },
+        { id: 9, name: 'Call a Friend', duration: '20 min', icon: '📞', description: 'A quick hello can turn your whole day around.', energyLevel: 'low' },
       ]
     },
     {
@@ -54,9 +50,9 @@ const DashboardView = () => {
       subtitle: 'Curated for today',
       color: 'from-pink-400 to-pink-500',
       activities: [
-        { id: 10, name: 'Sunrise Viewing', duration: '15 min', icon: '🌅' },
-        { id: 11, name: 'Plant Care', duration: '10 min', icon: '🪴' },
-        { id: 12, name: 'Cold Shower', duration: '5 min', icon: '🚿' },
+        { id: 10, name: 'Sunrise Viewing', duration: '15 min', icon: '🌅', description: "Watch the sky do its quiet morning magic.", energyLevel: 'low' },
+        { id: 11, name: 'Plant Care', duration: '10 min', icon: '🪴', description: 'Give your leafy friends some love and water.', energyLevel: 'low' },
+        { id: 12, name: 'Cold Shower', duration: '5 min', icon: '🚿', description: 'Brace yourself for an instant jolt of alertness.', energyLevel: 'high' },
       ]
     }
   ];
@@ -87,7 +83,7 @@ const DashboardView = () => {
       <div className="flex justify-center mb-6">
         <button
           onClick={() => setShowScheduler(true)}
-          className="inline-flex items-center space-x-2 bg-gradient-to-r from-emerald-500 to-orange-500 text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+          className="inline-flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-300 transform hover:scale-105"
         >
           <Plus size={20} />
           <span>Schedule Activity</span>

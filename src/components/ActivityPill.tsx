@@ -1,28 +1,18 @@
 
 import { Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-interface Activity {
-  id: number;
-  name: string;
-  duration: string;
-  icon: string;
-}
-
-interface Category {
-  id: string;
-  title: string;
-  color: string;
-}
+import type { Activity, ActivityCategory } from '@/lib/types';
+import EnergyBadge from './EnergyBadge';
 
 interface ActivityPillProps {
   activity: Activity;
-  category: Category;
+  category: ActivityCategory;
   isSelected?: boolean;
+  addedBy?: string;
   onClick?: () => void;
 }
 
-const ActivityPill = ({ activity, category, isSelected, onClick }: ActivityPillProps) => {
+const ActivityPill = ({ activity, category, isSelected, addedBy, onClick }: ActivityPillProps) => {
   return (
     <div
       onClick={onClick}
@@ -42,7 +32,15 @@ const ActivityPill = ({ activity, category, isSelected, onClick }: ActivityPillP
       <h4 className="font-medium text-gray-800 mb-2 group-hover:text-emerald-700 transition-colors">
         {activity.name}
       </h4>
-      
+
+      {addedBy && <p className="text-[11px] text-gray-400 mb-1">Added by {addedBy}</p>}
+
+      <p className="text-xs text-gray-500 line-clamp-2 mb-2">{activity.description}</p>
+
+      <div className="mb-3">
+        <EnergyBadge level={activity.energyLevel} />
+      </div>
+
       <div className={`h-1 bg-gradient-to-r ${category.color} rounded-full opacity-60 group-hover:opacity-100 transition-opacity`}></div>
       
       {/* Hover overlay */}
