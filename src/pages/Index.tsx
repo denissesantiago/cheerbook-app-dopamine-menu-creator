@@ -1,11 +1,12 @@
 
 import { useState } from 'react';
-import { Calendar, Home, BookOpen, TrendingUp } from 'lucide-react';
+import { Calendar, Home, BookOpen, TrendingUp, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import DashboardView from '@/components/DashboardView';
 import ActivityLibrary from '@/components/ActivityLibrary';
 import CalendarView from '@/components/CalendarView';
 import ProgressView from '@/components/ProgressView';
+import FriendsView from '@/components/FriendsView';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -15,6 +16,7 @@ const Index = () => {
     { id: 'library', label: 'Library', icon: BookOpen, component: ActivityLibrary },
     { id: 'calendar', label: 'Calendar', icon: Calendar, component: CalendarView },
     { id: 'progress', label: 'Progress', icon: TrendingUp, component: ProgressView },
+    { id: 'friends', label: 'Friends', icon: Users, component: FriendsView },
   ];
 
   const ActiveComponent = tabs.find(tab => tab.id === activeTab)?.component || DashboardView;
